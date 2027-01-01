@@ -137,6 +137,20 @@ input[type=checkbox]{display:inline;width:auto;margin-right:6px}
 #bumbu .txt .note{font-size:clamp(16px,1.7vw,23px)}
 @media(max-width:700px){.pan,.g,.stick .pan+#gather:before{left:50%;top:52%}.pan{width:min(80vw,42vh)}.stick .pan+#gather:before{width:min(74vw,39vh)}
 .txt{justify-content:space-between;padding:12vh 6vw 6vh;background:none}#bumbu .txt .note{font-size:15px}}
+#wm{position:fixed;right:10px;bottom:6px;z-index:45;font-size:11px;color:#fff;opacity:.12;pointer-events:none;user-select:none}
+@media(max-width:700px){
+header{padding:10px 16px}header b{font-size:20px}header .btn{padding:5px 11px;font-size:12px;border-radius:30px;margin-left:4px}
+#hero{min-height:560px}
+#name{top:12%;transform:scaleY(1.15)}
+.bg:after{top:49%;width:80vw;box-shadow:0 0 0 10px #0000,0 0 0 11px #fff5}
+#hero .plate{top:50%;width:min(72vw,40svh)}
+.sp>div{width:65%}
+.info{left:18px;right:18px;bottom:12px;gap:8px;padding-top:8px;flex-direction:column;align-items:stretch}
+#num{font-size:20px}#desc{font-size:12.5px;line-height:1.5;min-height:4.5em;max-width:none}
+.nav{justify-content:space-between;gap:8px}
+.info .nav button{width:38px;height:38px;margin:0}.info .nav .btn{flex:1;width:auto;height:38px;margin:0;font-size:13px}
+.g{width:64px}
+}
 </style></head><body>
 <div id="intro" aria-hidden="true"><h1>Ayam Nian</h1></div>
 <header><b class="d">Ayam Nian</b><nav><button class="btn">Pesan</button><button class="btn">Reservasi</button></nav></header>
@@ -150,6 +164,7 @@ input[type=checkbox]{display:inline;width:auto;margin-right:6px}
 <section class="mq d" aria-label="Outlet"><div id="mq"></div></section>
 <section id="end"><div id="table"></div><h2>Enam piring.<br>Satu meja.</h2><div class="d" id="tag">#LemakNian</div></section>
 </main>
+<div id="wm" aria-hidden="true">Brezee_Art</div>
 <dialog id="dlg" aria-labelledby="title"><form id="fm" novalidate>
 <div class="dh"><div><h3 id="title"></h3><small id="count"></small></div><button type="button" id="close" aria-label="Tutup">×</button></div>
 <div class="db">
@@ -234,7 +249,7 @@ $('#mq').innerHTML=C.map(c=>`<span>${c}</span>`).join('').repeat(2);
 W.forEach((w,i)=>{const m=el($('#table'),'img'),a=i*Math.PI/3,x=Math.sin(a),y=-Math.cos(a);m.src=src(w);m.alt=w[0];m.style.left=50+x*32+'%';m.style.top=50+y*32+'%';m.style.setProperty('--x',x*90+'px');m.style.setProperty('--y',y*90+'px');m.style.transitionDelay=i*90+'ms'});
 new IntersectionObserver(([e])=>$('#table').classList.toggle('on',e.isIntersecting),{threshold:.25}).observe($('#table'));
 // GANTI dengan nomor WhatsApp restoran, format 628xxxxxxxxxx
-const WA='';
+const WA='6281539231047';
 // Harga (rupiah), urut: Geprek, Bakar, Pop, Cabe Ijo, Penyet, Katsu
 const HARGA=[25000,28000,27000,26000,29000,29000];
 document.querySelectorAll('.card .ph').forEach((p,i)=>el(p,'b','price d',HARGA[i]/1000+'K'));
