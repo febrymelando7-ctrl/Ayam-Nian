@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AYAM NIAN — konsep penggemar</title>
+<link rel="icon" href="assets/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lobster&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -151,9 +152,12 @@ header{padding:10px 16px}header b{font-size:20px}header .btn{padding:5px 11px;fo
 .info .nav button{width:38px;height:38px;margin:0}.info .nav .btn{flex:1;width:auto;height:38px;margin:0;font-size:13px}
 .g{width:64px}
 }
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:56px;height:56px}
+#intro h1 .lg{position:static;width:min(78vw,70vh,520px);animation:none}
+@media(max-width:700px){.brand img{width:40px;height:40px}.brand{gap:7px}}
 </style></head><body>
-<div id="intro" aria-hidden="true"><h1>Ayam Nian</h1></div>
-<header><b class="d">Ayam Nian</b><nav><button class="btn">Pesan</button><button class="btn">Reservasi</button></nav></header>
+<div id="intro" aria-hidden="true"><h1><img class="lg" src="assets/logo.png" alt="Ayam Nian"></h1></div>
+<header><b class="d brand"><img src="assets/logo.png" alt="">Ayam Nian</b><nav><button class="btn">Pesan</button><button class="btn">Reservasi</button></nav></header>
 <main>
 <section id="hero" aria-label="Meja hidang">
 <div id="bgs"></div><h1 id="name" aria-live="off"></h1><div id="spices"></div><div id="plates"></div><div class="wipe"></div>
