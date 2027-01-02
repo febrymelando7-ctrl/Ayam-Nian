@@ -155,6 +155,7 @@ header{padding:10px 16px}header b{font-size:20px}header .btn{padding:5px 11px;fo
 .brand{display:flex;align-items:center;gap:10px}.brand img{width:56px;height:56px}
 #intro h1 .lg{position:static;width:min(78vw,70vh,520px);animation:none}
 @media(max-width:700px){.brand img{width:40px;height:40px}.brand{gap:7px}}
+#info{font-size:13px;margin-bottom:8px}
 </style></head><body>
 <div id="intro" aria-hidden="true"><h1><img class="lg" src="assets/logo.png" alt="Ayam Nian"></h1></div>
 <header><b class="d brand"><img src="assets/logo.png" alt="">Ayam Nian</b><nav><button class="btn">Pesan</button><button class="btn">Reservasi</button></nav></header>
@@ -178,12 +179,12 @@ header{padding:10px 16px}header b{font-size:20px}header .btn{padding:5px 11px;fo
 <fieldset id="pay"><label>Cara terima<select name="cara"><option>Ambil sendiri</option><option>Diantar</option></select></label>
 <label>Pembayaran<select name="bayar"><option>QRIS</option><option>Tunai</option><option>Kartu kredit</option></select></label>
 <div id="qris"><img id="qr" src="assets/qris.png" alt="Kode QRIS Ayam Nian"><p>Scan, bayar, simpan bukti bayarnya, lalu lampirkan di chat WhatsApp.</p><label><input type="checkbox" name="lunas"> Saya sudah membayar</label></div>
-<p id="paynote"></p></fieldset>
+<p id="info">Antar radius 5 km, perkiraan 30–45 menit.</p><p id="paynote"></p></fieldset>
 <fieldset id="addr"><label>Alamat<textarea name="alamat" rows="2"></textarea></label></fieldset>
 <fieldset id="book"><label>Tanggal<input type="date" name="tgl"></label><label>Jam<input type="time" name="jam"></label><label>Jumlah orang<input type="number" name="orang" min="1" max="50" value="2"></label></fieldset>
 <label>Catatan<textarea name="catatan" rows="2"></textarea></label>
 </div>
-<div class="df"><div id="sums"><p><span>Subtotal</span><span id="sub"></span></p><p class="tt"><span>Total</span><span id="total"></span></p></div>
+<div class="df"><div id="sums"><p><span>Subtotal</span><span id="sub"></span></p><p><span>Ongkos kirim</span><span id="ong"></span></p><p class="tt"><span>Total</span><span id="total"></span></p></div>
 <p id="err" role="alert"></p><button class="send"></button><small id="foot"></small></div></form></dialog>
 <script>
 const W=[
@@ -257,10 +258,12 @@ const WA='6281539231047';
 // Harga (rupiah), urut: Geprek, Bakar, Pop, Cabe Ijo, Penyet, Katsu
 const HARGA=[25000,28000,27000,26000,29000,29000];
 document.querySelectorAll('.card .ph').forEach((p,i)=>el(p,'b','price d',HARGA[i]/1000+'K'));
+const ONGKIR=8000; // ongkir simulasi, sekali per pesanan diantar
+const ongkir=()=>total()&&fm.cara.value==='Diantar'?ONGKIR:0;
 const total=()=>qty.some((n,i)=>n&&!HARGA[i])?0:qty.reduce((t,n,i)=>t+n*HARGA[i],0);
 const rp=n=>'Rp '+n.toLocaleString('id-ID');
 function pay(){const b=fm.bayar.value,t=total();$('#qris').hidden=b!=='QRIS';
- $('#sub').textContent=$('#total').textContent=rp(t);
+ $('#sub').textContent=rp(t);$('#ong').textContent=rp(ongkir());$('#total').textContent=rp(t+ongkir());$('#info').hidden=fm.cara.value!=='Diantar';
  $('#paynote').textContent=b==='Tunai'?'Bayar tunai saat pesanan diambil atau diterima.':b==='Kartu kredit'?'Bayar di mesin kartu saat mengambil atau menerima pesanan. Jangan kirim nomor kartu lewat chat.':''}
 const dlg=$('#dlg'),fm=$('#fm'),qty=W.map(()=>0);let mode='pesan';
 const opts=C.map(c=>`<option>${c}</option>`).join('');
@@ -292,7 +295,7 @@ fm.onsubmit=e=>{e.preventDefault();const v=n=>fm[n].value.trim(),err=t=>$('#err'
   L.push(`Cara: ${v('cara')}`);if(v('bayar')==='QRIS'&&total()&&!fm.lunas.checked)return err('Bayar lewat QRIS dulu, lalu centang "Saya sudah membayar".');
   if(v('cara')==='Diantar'){if(!v('alamat'))return err('Isi alamat pengantaran.');L.push(`Alamat: ${v('alamat')}`)}
   W.forEach((w,i)=>qty[i]&&L.push(`- ${qty[i]} x ${w[0]}`));
-  if(total())L.push(`Total makanan: ${rp(total())}`);
+  if(total())L.push(`Total makanan: ${rp(total())}`,`Ongkos kirim: ${rp(ongkir())}`,`Total bayar: ${rp(total()+ongkir())}`);
   L.push(`Pembayaran: ${v('bayar')}`);
   if(v('bayar')==='QRIS')L.push(fm.lunas.checked?'Status: sudah bayar, bukti saya lampirkan':'Status: belum bayar, mohon konfirmasi total')}
  else{if(!(new Date(`${v('tgl')}T${v('jam')}`)>new Date()))return err('Pilih tanggal dan jam yang belum lewat.');
